@@ -1,43 +1,88 @@
 import os
 import threading
+import time
+from contextlib import contextmanager
 
-from psycopg.rows import dict_row
-from psycopg_pool import ConnectionPool
+import pymssql
 
-# Bağlantı bilgisi koddan ayrı, ortam değişkeninden okunuyor.
-# Değişken yoksa bilgisayardaki Docker veritabanına bağlanılıyor.
-DATABASE_URL = os.getenv(
-    "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/notlar"
-)
+# Havuzda en fazla kaç bağlantı açılabileceği
 POOL_MAX = int(os.getenv("DB_POOL_MAX", "5"))
+# Bu süreden (saniye) uzun boşta kalan bağlantı, kullanılmadan önce denenir
+CHECK_AFTER = 60
 
 CREATE_TABLE = """
-CREATE TABLE IF NOT EXISTS notes (
-    id SERIAL PRIMARY KEY,
-    title TEXT NOT NULL,
-    content TEXT NOT NULL DEFAULT '',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+IF OBJECT_ID(N'dbo.notes', N'U') IS NULL
+CREATE TABLE dbo.notes (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    title NVARCHAR(200) NOT NULL,
+    content NVARCHAR(MAX) NOT NULL,
+    created_at DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME()
 )
 """
 
-_pool = None
+_slots = threading.BoundedSemaphore(POOL_MAX)
+_idle = []  # (bağlantı, son kullanım zamanı)
 _lock = threading.Lock()
+_table_ready = False
 
 
-def get_pool() -> ConnectionPool:
-    """Havuzu ilk veritabanı isteğinde oluşturur, tabloyu da hazırlar."""
-    global _pool
-    if _pool is None:
-        with _lock:
-            if _pool is None:
-                pool = ConnectionPool(
-                    DATABASE_URL,
-                    min_size=1,
-                    max_size=POOL_MAX,
-                    kwargs={"row_factory": dict_row},
-                    open=True,
-                )
-                with pool.connection() as conn:
-                    conn.execute(CREATE_TABLE)
-                _pool = pool
-    return _pool
+def _connect():
+    return pymssql.connect(
+        server=os.environ["DB_SERVER"],
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database=os.getenv("DB_NAME", "notlar"),
+        as_dict=True,
+        login_timeout=30,
+        timeout=30,
+        tds_version="7.4",
+        encryption="require",
+    )
+
+
+def _take():
+    """Boşta sağlam bir bağlantı varsa onu, yoksa yenisini verir."""
+    while _idle:
+        try:
+            conn, last_used = _idle.pop()
+        except IndexError:
+            break
+        if time.monotonic() - last_used < CHECK_AFTER:
+            return conn
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1 AS ok")
+                cur.fetchall()
+            return conn
+        except pymssql.Error:
+            conn.close()
+    return _connect()
+
+
+def _prepare_table(conn):
+    """Tabloyu ilk veritabanı isteğinde bir kez oluşturur."""
+    global _table_ready
+    if _table_ready:
+        return
+    with _lock:
+        if not _table_ready:
+            with conn.cursor() as cur:
+                cur.execute(CREATE_TABLE)
+            conn.commit()
+            _table_ready = True
+
+
+@contextmanager
+def get_cursor():
+    """Havuzdan bağlantı alır, iş başarılıysa kaydeder ve bağlantıyı geri koyar."""
+    with _slots:
+        conn = _take()
+        try:
+            _prepare_table(conn)
+            with conn.cursor() as cur:
+                yield cur
+            conn.commit()
+        except BaseException:
+            conn.close()
+            raise
+        _idle.append((conn, time.monotonic()))
