@@ -1,0 +1,30 @@
+{
+  "yontem": "serverless",
+  "yuk": "az",
+  "kullanici": 5,
+  "zaman": "2026-12-23T14:35:17.246Z",
+  "istekSayisi": 2104,
+  "istekSaniye": 35.1,
+  "hataYuzde": 0,
+  "saglik": {
+    "ort": 21,
+    "medyan": 9,
+    "p95": 14,
+    "p99": 19,
+    "enUzun": 2314
+  },
+  "listele": {
+    "ort": 13,
+    "medyan": 12,
+    "p95": 18,
+    "p99": 23,
+    "enUzun": 103
+  },
+  "ekle": {
+    "ort": 17,
+    "medyan": 16,
+    "p95": 22,
+    "p99": 26,
+    "enUzun": 28
+  }
+}

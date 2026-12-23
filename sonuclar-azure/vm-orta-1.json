@@ -1,0 +1,30 @@
+{
+  "yontem": "vm",
+  "yuk": "orta",
+  "kullanici": 25,
+  "zaman": "2026-12-23T14:36:37.560Z",
+  "istekSayisi": 11586,
+  "istekSaniye": 193.1,
+  "hataYuzde": 0,
+  "saglik": {
+    "ort": 1,
+    "medyan": 1,
+    "p95": 3,
+    "p99": 5,
+    "enUzun": 11
+  },
+  "listele": {
+    "ort": 6,
+    "medyan": 5,
+    "p95": 9,
+    "p99": 12,
+    "enUzun": 29
+  },
+  "ekle": {
+    "ort": 11,
+    "medyan": 10,
+    "p95": 16,
+    "p99": 35,
+    "enUzun": 53
+  }
+}
