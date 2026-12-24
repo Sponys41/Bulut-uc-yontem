@@ -2,7 +2,9 @@
 
 **Bulut Bilişim dersi, Proje 34** · Emre Işıkveren · Samsun Üniversitesi, Yazılım Mühendisliği · Öğretim elemanı: Enes Çelik · Aralık 2026
 
-Demo videosu: **[EKLENECEK: video linki]**
+Demo videosu: https://youtu.be/UO7VjfgKxmY
+
+Sanal makine, maliyet oluşturmaması için kapatıldı; istenirse yeniden açılır. Konteyner ve serverless adresleri açık, boşta kaldıktan sonraki ilk istekte açılmaları birkaç saniye sürebilir.
 
 ## Özet
 
