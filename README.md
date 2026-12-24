@@ -4,7 +4,13 @@
 
 Demo videosu: https://youtu.be/UO7VjfgKxmY
 
-Sanal makine, maliyet oluşturmaması için kapatıldı; istenirse yeniden açılır. Konteyner ve serverless adresleri açık, boşta kaldıktan sonraki ilk istekte açılmaları birkaç saniye sürebilir.
+Çalışan adresler:
+
+- Sanal makine: http://74.152.67.52/docs (maliyet oluşturmaması için kapatıldı, istenirse yeniden açılır)
+- Konteyner: https://notlar-konteyner.yellowsand-37458ef9.belgiumcentral.azurecontainerapps.io/docs
+- Serverless: https://notlar-serverless-emre34.azurewebsites.net/docs
+
+Konteyner ve serverless boşta kaldıysa ilk açılış birkaç saniye sürebilir.
 
 ## Özet
 
@@ -185,7 +191,7 @@ Tahmin, Belgium Central liste fiyatlarıyla ([Azure Retail Prices API](https://p
 |---|---|
 | Sanal makine D2as_v4 / genel IP / 32 GB disk | 0,104 $/saat / 0,005 $/saat / 2,40 $/ay |
 | Container Apps, aktif | vCPU 0,000031 $/sn, bellek 0,000004 $/GiB-sn, 0,52 $/milyon istek |
-| Container Registry, Basic | 0,1666 $/gün |
+| Container Registry, Basic (kurulumda Standard kullanıldı, tahminde yeterli olan Basic alındı) | 0,1666 $/gün |
 | Functions Flex Consumption | 0,000034 $/GB-sn, 0,50 $/milyon çalıştırma |
 | Azure SQL Basic (üçünde ortak, grafiğe dahil değil) | 0,161 $/gün, yaklaşık 4,90 $/ay |
 
