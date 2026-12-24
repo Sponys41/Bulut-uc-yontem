@@ -169,7 +169,9 @@ Konteyner uyandıktan sonra her istek 0,03 saniyede cevaplandı. Serverless'ta b
 
 ### 6.4 Azure Monitor
 
-**[EKLENECEK: 23.12.2026 17.25-19.00 arası SQL veritabanı DTU yüzdesi grafiği ve yorumu]**
+<img src="docs/img/dtu.png" width="58%" alt="SQL veritabanı DTU yüzdesi">
+
+Azure Monitor'e göre veritabanı 23.12.2026 akşamındaki testlerde en fazla %44 yüklendi. Yani veritabanı darboğaz olmadı, yöntemler arasındaki farklar veritabanının tıkanmasından kaynaklanmıyor.
 
 ### 6.5 Aylık maliyet tahmini
 
@@ -186,6 +188,8 @@ Tahmin, Belgium Central liste fiyatlarıyla ([Azure Retail Prices API](https://p
 | Azure SQL Basic (üçünde ortak, grafiğe dahil değil) | 0,161 $/gün, yaklaşık 4,90 $/ay |
 
 Bu varsayımlarla sanal makine, ayda yaklaşık **326 saatten** fazla trafikte serverless'tan, **534 saatten** fazla trafikte konteynerden ucuz hâle geliyor. Konteynerde cold start'ı önlemek için bir kopyayı sürekli açık tutmak, az trafikte maliyeti ayda yaklaşık 30 $ artırır.
+
+**Gerçek harcama** (Ek A) tahminin bir sınırını gösterdi: proje boyunca Functions 1,38 $ ile en pahalı kalem oldu. Olası neden, yük testlerinde onlarca kopyanın aynı anda çalışmasıdır; tahmin ise tek kopya varsayar. Bu tutar, ücretsiz kotanın öğrenci aboneliğinde uygulanmamış olabileceğini de düşündürüyor. Kota uygulanmazsa günde 1 saat trafikte serverless yaklaşık 8 $, konteyner yaklaşık 10 $ tutar; sıralama değişmez.
 
 ### 6.6 Kurulum ve bakım süresi
 
@@ -229,13 +233,13 @@ Kaynaklar eşit değildir: sanal makine 2 vCPU, konteyner kopyası 1 vCPU kullan
 
 <p><img src="docs/img/vm-notes.png" width="31%" alt="Sanal makine"> <img src="docs/img/konteyner-notes.png" width="31%" alt="Konteyner"> <img src="docs/img/serverless-notes.png" width="31%" alt="Serverless"></p>
 
-Kaynak grubu:
+Kaynak grubu (Austria East'teki PostgreSQL kaydı, 3. bölümde anlatılan başarısız denemeden kalmadır):
 
-![Kaynak grubu](docs/img/kaynaklar.png)
+<img src="docs/img/kaynaklar.png" width="72%" alt="Kaynak grubu">
 
-Harcama özeti (23.12.2026 gecesi, toplam yaklaşık 0,41 $; son günün kullanımı ekrana gecikmeli yansır) **[GÜNCELLENECEK]**:
+Harcama özeti (24.12.2026 saat 15.00, toplam yaklaşık 4,11 $; veriler ekrana gecikmeli yansıyabilir):
 
-<img src="docs/img/maliyet.png" width="34%" alt="Harcama özeti">
+<img src="docs/img/maliyet.png" width="36%" alt="Harcama özeti">
 
 ## Ek B. Yapay zekâ kullanım beyanı
 
